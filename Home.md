@@ -10,3 +10,12 @@
 6. Create **signed tag** and push to GitHub
 7. Create a GitHub release and populate the release notes section with what went into `CHANGELOG` earlier
 8. Notify downstream package maintainers
+
+PyPI update procedure:
+
+```
+sudo pip3 install -U wheel twine
+python3 setup.py sdist
+python3 setup.py bdist_wheel
+twine upload dist/ddgr-$version{.tar.gz,-py3-none-any.whl}
+```
